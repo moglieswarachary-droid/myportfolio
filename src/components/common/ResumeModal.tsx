@@ -50,23 +50,23 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 15 }}
             transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-            className="relative w-full max-w-5xl h-[90vh] bg-[#0A0A0A] border border-white/25 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] text-zinc-200 z-10 flex flex-col overflow-hidden"
+            className="relative w-full max-w-5xl h-[90vh] bg-[#0E1015] border border-amber-500/30 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] text-[#D7E2EA] z-10 flex flex-col overflow-hidden"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#050505]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#22242B] bg-[#14161C]/90">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl overflow-hidden border border-white/25 flex items-center justify-center bg-black">
+                <div className="w-8 h-8 rounded-xl overflow-hidden border border-amber-500/30 flex items-center justify-center bg-black">
                   <img
                     src="/logo.jpg"
                     alt="MOGLIACH Logo"
-                    className="w-full h-full object-cover grayscale"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div>
                   <h2 id="resume-modal-title" className="text-sm sm:text-base font-bold text-white font-kanit tracking-wide">
                     {PORTFOLIO_DATA.identity.fullName}
                   </h2>
-                  <p className="text-[11px] font-mono text-zinc-400 hidden sm:block">
+                  <p className="text-[11px] font-mono text-amber-400/90 hidden sm:block">
                     {PORTFOLIO_DATA.identity.headline}
                   </p>
                 </div>
@@ -75,14 +75,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               {/* Header Right Actions */}
               <div className="flex items-center gap-2 sm:gap-3">
                 {/* View Switcher */}
-                <div className="hidden sm:flex items-center p-1 bg-[#141414] rounded-full border border-white/15 text-xs font-mono">
+                <div className="hidden sm:flex items-center p-1 bg-[#1C1E26] rounded-full border border-[#2B2E38] text-xs font-mono">
                   <button
                     type="button"
                     onClick={() => setActiveTab('pdf')}
                     className={`px-3 py-1 rounded-full transition-colors ${
                       activeTab === 'pdf'
-                        ? 'bg-white text-black font-bold'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-amber-400 text-black font-bold'
+                        : 'text-[#9CA3AF] hover:text-white'
                     }`}
                   >
                     PDF View
@@ -92,8 +92,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     onClick={() => setActiveTab('document')}
                     className={`px-3 py-1 rounded-full transition-colors ${
                       activeTab === 'document'
-                        ? 'bg-white text-black font-bold'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-amber-400 text-black font-bold'
+                        : 'text-[#9CA3AF] hover:text-white'
                     }`}
                   >
                     Structured View
@@ -105,7 +105,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   href={PORTFOLIO_DATA.identity.resumeUrl}
                   download="M-Moglieswar-Resume.pdf"
                   onMouseEnter={() => cinematicSound.playMechanicalClick()}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-all shadow-md"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black text-xs font-semibold hover:from-amber-300 hover:to-amber-400 transition-all shadow-md"
                   title="Download Resume PDF"
                 >
                   <FileDown className="w-3.5 h-3.5 text-black" />

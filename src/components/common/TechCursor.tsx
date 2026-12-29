@@ -87,11 +87,11 @@ export const TechCursor: React.FC = () => {
           translateX: '-50%',
           translateY: '-50%',
         }}
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-white mix-blend-difference pointer-events-none z-[99999] shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-amber-400 pointer-events-none z-[99999] shadow-[0_0_8px_#F59E0B]"
         aria-hidden="true"
       />
 
-      {/* 2. Smooth Lagging Monochrome Outer Focus Ring */}
+      {/* 2. Smooth Lagging Cybernetic Outer Focus Ring */}
       <motion.div
         style={{
           x: smoothX,
@@ -101,15 +101,16 @@ export const TechCursor: React.FC = () => {
         }}
         animate={{
           scale: isClicked ? 0.78 : isHovered ? 1.45 : 1,
-          borderColor: isHovered ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.4)',
-          backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.01)',
+          borderColor: isHovered ? 'rgba(251, 191, 36, 0.85)' : 'rgba(245, 158, 11, 0.45)',
+          backgroundColor: isHovered ? 'rgba(245, 158, 11, 0.09)' : 'rgba(245, 158, 11, 0.01)',
         }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-white/40 mix-blend-difference pointer-events-none z-[99998] flex items-center justify-center backdrop-blur-[0.5px]"
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-amber-500/40 pointer-events-none z-[99998] shadow-[0_0_15px_rgba(245,158,11,0.15)] flex items-center justify-center backdrop-blur-[0.5px]"
         aria-hidden="true"
       >
+        {/* Subtle Crosshair Micro-Notches on Hover */}
         {isHovered && (
-          <div className="w-1.5 h-1.5 rounded-full bg-white/70 animate-ping" />
+          <div className="w-1.5 h-1.5 rounded-full bg-amber-400/60 animate-ping" />
         )}
       </motion.div>
     </>

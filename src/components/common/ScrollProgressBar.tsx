@@ -14,10 +14,10 @@ export const ScrollProgressBar: React.FC = () => {
       {/* Background Track */}
       <div className="w-full h-full bg-white/[0.04]" />
 
-      {/* Glowing Monochrome Progress Fill */}
+      {/* Glowing Gradient Progress Fill */}
       <motion.div
         style={{ scaleX }}
-        className="absolute top-0 left-0 bottom-0 right-0 origin-left bg-gradient-to-r from-zinc-400 via-white to-zinc-300 shadow-[0_0_12px_rgba(255,255,255,0.65)]"
+        className="absolute top-0 left-0 bottom-0 right-0 origin-left bg-gradient-to-r from-amber-400 via-amber-500 to-cyan-400 shadow-[0_0_12px_rgba(245,158,11,0.7)]"
       />
     </div>
   );

@@ -11,8 +11,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(255, 255, 255, 0.12)',
-  spotlightBorderColor = 'rgba(255, 255, 255, 0.85)',
+  spotlightColor = 'rgba(245, 158, 11, 0.18)',
+  spotlightBorderColor = 'rgba(245, 158, 11, 0.95)',
   spotlightRadius = 500,
   ...props
 }) => {
@@ -47,22 +47,22 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       className={`relative overflow-hidden ${className}`}
       {...props}
     >
-      {/* 1. Dynamic Cursor Spotlight Surface Glow (Monochrome Silver) */}
+      {/* 1. Dynamic Cursor Spotlight Surface Glow (Vivid Warm Amber & Subtle Cyan) */}
       <div
         className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300 z-0"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(${spotlightRadius}px circle at ${position.x}px ${position.y}px, ${spotlightColor} 0%, rgba(255, 255, 255, 0.04) 45%, transparent 80%)`,
+          background: `radial-gradient(${spotlightRadius}px circle at ${position.x}px ${position.y}px, ${spotlightColor} 0%, rgba(217, 119, 6, 0.08) 45%, transparent 80%)`,
         }}
         aria-hidden="true"
       />
 
-      {/* 2. Dynamic Cursor-Illuminated Border Glint (Crisp Monochrome Rim) */}
+      {/* 2. Dynamic Cursor-Illuminated Border Glint (Sharp Apple / Linear Hardware Rim) */}
       <div
         className="pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-200 z-10"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(${spotlightRadius * 0.7}px circle at ${position.x}px ${position.y}px, ${spotlightBorderColor} 0%, rgba(255, 255, 255, 0.4) 25%, rgba(161, 161, 170, 0.18) 50%, transparent 75%)`,
+          background: `radial-gradient(${spotlightRadius * 0.7}px circle at ${position.x}px ${position.y}px, ${spotlightBorderColor} 0%, rgba(251, 191, 36, 0.65) 25%, rgba(6, 182, 212, 0.25) 50%, transparent 75%)`,
           mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           maskComposite: 'exclude',
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
