@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, AlertCircle, Wrench, GraduationCap, Cpu } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, AlertCircle, Wrench, GraduationCap, Cpu, Layers } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { SystemArchitectureFlow } from './SystemArchitectureFlow';
 import type { Project } from '../../data/portfolioData';
 
 interface ProjectDetailModalProps {
@@ -110,25 +111,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   {project.engineering}
                 </p>
 
-                {project.architecture && (
-                  <div className="mt-5 pt-4 border-t border-[#27272A]">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#8B949E] mb-3">
-                      Data Flow &amp; Topology
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {project.architecture.map((node, i) => (
-                        <React.Fragment key={i}>
-                          <span className="px-3 py-1.5 rounded-lg bg-[#222222] border border-[#333] text-xs font-mono font-medium text-white shadow-sm">
-                            {node}
-                          </span>
-                          {i < project.architecture!.length - 1 && (
-                            <span className="text-[#FB923C] font-bold text-xs">→</span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
+                {/* Interactive System Architecture Topology */}
+                <div className="mt-5 pt-4 border-t border-[#27272A]">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#8B949E] mb-3 flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Interactive Distributed Architecture Flow</span>
                   </div>
-                )}
+                  <SystemArchitectureFlow
+                    projectId={project.id}
+                    projectName={project.name}
+                  />
+                </div>
               </div>
 
               {/* Key Features */}

@@ -4,23 +4,28 @@ import { FadeIn } from '../common/FadeIn';
 import { LiveProjectButton } from '../common/LiveProjectButton';
 import { ProjectDetailModal } from '../common/ProjectDetailModal';
 import { SpotlightCard } from '../common/SpotlightCard';
+import { SystemArchitectureFlow } from '../common/SystemArchitectureFlow';
+import { DeviceFramePreview } from '../common/DeviceFramePreview';
 import { GithubIcon } from '../common/Icons';
 import {
   ArrowUpRight,
-  Cpu,
   Smartphone,
-  CreditCard,
-  Network,
-  Activity,
-  Shield,
-  Radio,
-  BarChart3,
   Flame,
+  Server,
+  Globe,
 } from 'lucide-react';
 import { cinematicSound } from '../../utils/cinematicSound';
 
 export const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [projectModes, setProjectModes] = useState<Record<string, 'arch' | 'device'>>({
+    campusnet: 'arch',
+    ridetotrack: 'device',
+    paytrack: 'device',
+    civicone: 'arch',
+    mediguru: 'arch',
+    aicareerhub: 'device',
+  });
 
   const projects = PORTFOLIO_DATA.projects;
   const totalCards = projects.length;
@@ -182,128 +187,87 @@ export const Projects: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 60% Right: One Tall Visual / Interactive Architecture Flow */}
-                <div
-                  onClick={() => setSelectedProject(project)}
-                  className="lg:col-span-7 rounded-2xl bg-[#141416] border border-[#27272A] hover:border-[#FB923C]/50 p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden cursor-pointer transition-all duration-300 group/arch shadow-lg"
-                >
-                  {/* Visual Top Bar */}
-                  <div className="flex items-center justify-between border-b border-[#27272A] pb-3 mb-4 text-xs font-mono text-[#8B949E]">
-                    <span className="flex items-center gap-1.5 text-white">
-                      <Activity className="w-3.5 h-3.5 text-[#FB923C]" />
-                      <span>SYSTEM ARCHITECTURE PREVIEW</span>
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#222]">
-                      INTERACTIVE FLOW
-                    </span>
+                {/* 60% Right: Interactive System Architecture & Device Frame Previews (Phase 2 & Phase 3) */}
+                <div className="lg:col-span-7 rounded-2xl bg-[#141416] border border-[#27272A] hover:border-[#FB923C]/50 p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-all duration-300 group/arch shadow-lg">
+                  {/* Top Switcher Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] pb-3 mb-4 text-xs font-mono">
+                    <div className="flex items-center gap-1.5 p-1 bg-[#101218] rounded-xl border border-[#242734]">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          cinematicSound.playMechanicalClick();
+                          setProjectModes((prev) => ({ ...prev, [project.id]: 'arch' }));
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all flex items-center gap-1.5 ${
+                          (projectModes[project.id] || 'arch') === 'arch'
+                            ? 'bg-amber-400 text-black shadow-sm'
+                            : 'text-[#8B949E] hover:text-white hover:bg-[#1A1C28]'
+                        }`}
+                      >
+                        <Server className="w-3 h-3" />
+                        <span>ARCHITECTURE FLOW</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          cinematicSound.playMechanicalClick();
+                          setProjectModes((prev) => ({ ...prev, [project.id]: 'device' }));
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all flex items-center gap-1.5 ${
+                          projectModes[project.id] === 'device'
+                            ? 'bg-amber-400 text-black shadow-sm'
+                            : 'text-[#8B949E] hover:text-white hover:bg-[#1A1C28]'
+                        }`}
+                      >
+                        {project.id === 'ridetotrack' ? (
+                          <Smartphone className="w-3 h-3" />
+                        ) : (
+                          <Globe className="w-3 h-3" />
+                        )}
+                        <span>LIVE UI PREVIEW</span>
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#1A1C24] text-[#8B949E] border border-[#2A2E3C] hidden sm:inline">
+                        {(projectModes[project.id] || 'arch') === 'arch'
+                          ? 'PHASE 2 // DISTRIBUTED SIMULATOR'
+                          : 'PHASE 3 // INTERACTIVE DEVICE FRAME'}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Custom Visualizations for each project */}
-                  {project.id === 'campusnet' && (
-                    <div className="my-auto py-4 space-y-3">
-                      <div className="text-[11px] font-mono text-[#8B949E] uppercase tracking-wider mb-2">
-                        Decoupled Microservice Topology
-                      </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-                        {project.architecture?.map((node, nIdx) => (
-                          <div
-                            key={nIdx}
-                            className="p-3 rounded-xl bg-[#1C1C20] border border-[#333] flex flex-col items-center justify-center text-center group/node hover:border-[#FB923C] hover:bg-[#25252A] transition-colors"
-                          >
-                            <span className="text-[9px] font-mono text-[#FB923C] mb-1">
-                              STEP 0{nIdx + 1}
-                            </span>
-                            <span className="text-xs font-mono font-bold text-white tracking-wide">
-                              {node}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Connection Wire Diagram Line */}
-                      <div className="p-3 rounded-xl bg-[#0F0F12] border border-[#27272A] text-xs font-mono text-[#BBCCD7] flex items-center justify-between">
-                        <span className="flex items-center gap-2">
-                          <Network className="w-4 h-4 text-blue-400" />
-                          <span>Async Communication via Redis &amp; WebSockets</span>
-                        </span>
-                        <span className="text-emerald-400 font-bold text-[10px]">
-                          LOW LATENCY
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {project.id === 'ridetotrack' && (
-                    <div className="my-auto py-4 space-y-4">
-                      <div className="text-[11px] font-mono text-[#8B949E] uppercase tracking-wider">
-                        Telemetry Pipeline // Mobile + GPS + Safety
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <Smartphone className="w-6 h-6 text-blue-400 mb-2" />
-                          <span className="text-xs font-mono font-bold text-white">Flutter Client</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">Adaptive GPS Telemetry</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <Radio className="w-6 h-6 text-[#FB923C] mb-2 animate-pulse" />
-                          <span className="text-xs font-mono font-bold text-white">FastAPI Ingest</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">High-throughput Asynchronous</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <Shield className="w-6 h-6 text-emerald-400 mb-2" />
-                          <span className="text-xs font-mono font-bold text-white">Safety Engine</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">Route &amp; Threshold Alerts</span>
-                        </div>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#0F0F12] border border-[#27272A] text-xs font-mono text-[#BBCCD7] flex items-center justify-between">
-                        <span>Deploy: Containerized Docker on Railway</span>
-                        <span className="text-[#FB923C] font-bold text-[10px]">PYTHON &bull; DART</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {project.id === 'paytrack' && (
-                    <div className="my-auto py-4 space-y-4">
-                      <div className="text-[11px] font-mono text-[#8B949E] uppercase tracking-wider">
-                        Fintech Pipeline // Dashboard + Payments + Dues
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <CreditCard className="w-6 h-6 text-emerald-400 mb-2" />
-                          <span className="text-xs font-mono font-bold text-white">Payment Monitor</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">Due Dates &amp; History</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <BarChart3 className="w-6 h-6 text-blue-400 mb-2" />
-                          <span className="text-xs font-mono font-bold text-white">Credit Utilization</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">Health Insights &amp; Ratios</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-[#1C1C20] border border-[#333] text-center flex flex-col items-center">
-                          <Cpu className="w-6 h-6 text-[#FB923C] mb-2" />
-                          <span className="text-xs font-mono font-bold text-white">Firebase Sync</span>
-                          <span className="text-[10px] text-[#8B949E] mt-1">Atomic Cloud Records</span>
-                        </div>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#0F0F12] border border-[#27272A] text-xs font-mono text-[#BBCCD7] flex items-center justify-between">
-                        <span>Responsive Full-Stack Financial Architecture</span>
-                        <span className="text-emerald-400 font-bold text-[10px]">REAL-TIME NO-SQL</span>
-                      </div>
-                    </div>
-                  )}
+                  {/* Active Interactive Component */}
+                  <div className="my-auto py-2">
+                    {(projectModes[project.id] || 'arch') === 'arch' ? (
+                      <SystemArchitectureFlow
+                        projectId={project.id}
+                        projectName={project.name}
+                      />
+                    ) : (
+                      <DeviceFramePreview
+                        projectId={project.id}
+                        projectName={project.name}
+                      />
+                    )}
+                  </div>
 
                   {/* Card Bottom Inspection Trigger */}
-                  <div className="pt-3 border-t border-[#27272A] flex items-center justify-between text-xs">
-                    <span className="text-[#8B949E]">
-                      Click to inspect full architecture, problems &amp; solutions
+                  <div className="pt-3 mt-3 border-t border-[#27272A] flex items-center justify-between text-xs">
+                    <span className="text-[#8B949E] font-mono text-[11px]">
+                      // Deep dive into technical problems, solutions &amp; learnings
                     </span>
                     <button
                       type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-[#FB923C] font-semibold hover:underline flex items-center gap-1"
+                      onClick={() => {
+                        cinematicSound.playDronePulse();
+                        setSelectedProject(project);
+                      }}
+                      className="text-[#FB923C] font-semibold hover:underline flex items-center gap-1 font-mono text-xs cursor-pointer"
                     >
-                      <span>Deep Dive</span>
+                      <span>Deep Dive Specs</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

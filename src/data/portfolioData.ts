@@ -287,23 +287,25 @@ export const PORTFOLIO_DATA = {
     {
       id: "civicone",
       number: "04",
-      name: "CIVICONE",
-      subtitle: "Civic / Digital Platform",
-      category: "WEB APPLICATION / CIVIC",
-      tagline: "Modern user-facing digital platform focused on practical civic workflows",
+      name: "CIVIQONE",
+      subtitle: "AI-Powered Digital Governance Platform",
+      category: "WEB APPLICATION / CIVIC / AI",
+      tagline: "Unified platform for citizen services with secure document management and multilingual AI chatbot",
       description:
-        "Developed the CIVICONE project as part of a broader digital platform portfolio, focusing on practical user-facing workflows and modern web application design.",
+        "Designed a unified platform for citizen services with secure digital document management, role-based portals, and multilingual AI chatbot integration.",
       features: [
-        "Practical user-facing civic workflows and interaction design",
-        "Modern responsive web application architecture",
-        "Clean, accessible citizen-oriented user interface",
-        "Modular component structure and reactive state management",
+        "Secure digital document management and verification workflows",
+        "Role-based citizen and administrative portals",
+        "Multilingual AI chatbot integration for service guidance",
+        "Modern responsive React.js & Node.js architecture",
       ],
       stack: [
-        "Web Development",
-        "JavaScript",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "AI/ML",
         "UI/UX",
-        "GitHub",
       ],
       architecture: [
         "CLIENT UI / JAVASCRIPT",
@@ -397,12 +399,51 @@ export const PORTFOLIO_DATA = {
         "Mastered rule-based heuristic AI modeling, ATS evaluation algorithms, Web Speech API integration, and creating self-contained client-side career tools.",
       githubUrl: "https://github.com/moglieswarachary-droid",
     },
+    {
+      id: "spam-email-detection",
+      number: "07",
+      name: "AI/ML Spam Email Detection",
+      subtitle: "NLP & Machine Learning Classifier",
+      category: "AI / ML / NLP",
+      tagline: "Spam detection system using NLP, TF-IDF, Naive Bayes, and Logistic Regression",
+      description:
+        "Built a spam detection system using NLP and TF-IDF feature extraction, comparing Naive Bayes and Logistic Regression models using accuracy, precision, recall, and F1 score.",
+      features: [
+        "Text cleaning, tokenization, and stopword removal with NLTK",
+        "TF-IDF feature extraction pipeline",
+        "Comparative evaluation of Naive Bayes and Logistic Regression",
+        "Performance benchmarking with accuracy, precision, recall, and F1 score",
+      ],
+      stack: [
+        "Python",
+        "NLP",
+        "NLTK",
+        "Scikit-learn",
+        "TF-IDF",
+        "Jupyter Notebook",
+      ],
+      architecture: [
+        "RAW EMAIL CORPUS",
+        "NLTK PREPROCESSING",
+        "TF-IDF VECTORIZER",
+        "NAIVE BAYES / LOGISTIC REGRESSION",
+      ],
+      problem:
+        "Unfiltered spam and phishing emails degrade inbox productivity and expose users to security risks.",
+      solution:
+        "Engineered an NLP classification pipeline that preprocesses email text, extracts TF-IDF features, and benchmarks two classical ML classifiers.",
+      engineering:
+        "Implemented reproducible preprocessing and evaluation workflows in Python with Scikit-learn, NLTK, and Matplotlib visualizations.",
+      learning:
+        "Strengthened hands-on NLP feature engineering, classifier comparison, and evaluation metric trade-offs.",
+      githubUrl: "https://github.com/moglieswarachary-droid",
+    },
   ] as Project[],
 
   skills: [
     {
       title: "Languages",
-      skills: ["Python", "JavaScript", "TypeScript", "Dart", "HTML", "CSS"],
+      skills: ["Python", "JavaScript", "TypeScript", "Dart", "SQL", "HTML", "CSS"],
     },
     {
       title: "AI / Machine Learning",
@@ -410,6 +451,8 @@ export const PORTFOLIO_DATA = {
         "Artificial Intelligence",
         "Machine Learning",
         "NLP",
+        "Data Preprocessing",
+        "Data Analysis",
         "Computer Vision",
         "OpenCV",
         "LLMs",
@@ -417,6 +460,8 @@ export const PORTFOLIO_DATA = {
         "Scikit-learn",
         "TensorFlow",
         "NLTK",
+        "Pandas",
+        "NumPy",
       ],
     },
     {
@@ -428,11 +473,15 @@ export const PORTFOLIO_DATA = {
       skills: [
         "FastAPI",
         "Node.js",
+        "Express.js",
         "NestJS",
+        "Socket.IO",
         "REST APIs",
         "PostgreSQL",
+        "MongoDB",
         "Prisma",
         "Firebase",
+        "Redis",
         "DBMS",
       ],
     },
@@ -454,6 +503,7 @@ export const PORTFOLIO_DATA = {
         "VS Code",
         "Docker",
         "Railway",
+        "Vercel",
         "Jupyter Notebook",
         "Matplotlib",
       ],
@@ -483,6 +533,23 @@ export const PORTFOLIO_DATA = {
         "TF-IDF",
         "Naive Bayes",
         "Logistic Regression",
+      ],
+    },
+    {
+      role: "Design Engineer",
+      company: "YuvaIntern",
+      location: "Remote",
+      duration: "1 Month",
+      description:
+        "Contributed design work as a remote team member, collaborating with mentors and iterating on feedback within a short, fixed timeline.",
+      projectTitle: "Remote Design Engineering Collaboration",
+      projectDescription:
+        "Delivered iterative UI/design deliverables while collaborating with mentors in an agile remote environment.",
+      technologies: [
+        "UI/UX Design",
+        "Responsive Design",
+        "Team Collaboration",
+        "Rapid Iteration",
       ],
     },
   ] as ExperienceItem[],
@@ -516,6 +583,26 @@ export const PORTFOLIO_DATA = {
   ] as EducationItem[],
 
   certifications: [
+    {
+      title: "1st Prize, Project Expo at PRAYUKTHI'26 (Sept 2026) — among 35–40 teams",
+      issuer: "PRAYUKTHI'26",
+    },
+    {
+      title: "2nd Prize, Ideathon",
+      issuer: "Sacred Heart Engineering College",
+    },
+    {
+      title: "3rd Prize, Tech Wars Symposium",
+      issuer: "Tech Wars Symposium",
+    },
+    {
+      title: "Virtual Cyber Security Internship (2 Months, June–July 2025)",
+      issuer: "Deloitte",
+    },
+    {
+      title: "NPTEL Certification in Social Network Analysis (2025)",
+      issuer: "NPTEL",
+    },
     {
       title: "AI for Business Professional Certificate",
       issuer: "HP LIFE",

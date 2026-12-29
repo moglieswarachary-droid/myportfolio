@@ -391,9 +391,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
         </div>
 
         <div className="flex items-center gap-5 font-mono text-[11px] text-[#6B7280]">
-          <span className="text-[#9CA3AF]">3 Flagship Projects</span>
+          <span className="text-[#9CA3AF]">{PORTFOLIO_DATA.projects.length} Flagship Projects</span>
           <span className="text-[#374151]">&bull;</span>
-          <span>FastAPI &bull; NestJS &bull; React &bull; Flutter</span>
+          <span>FastAPI &bull; NestJS &bull; React &bull; Flutter &bull; AI/ML</span>
         </div>
       </motion.div>
     </section>
