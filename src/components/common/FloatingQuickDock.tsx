@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
-import { Terminal, ArrowUp, FileDown, Mail } from 'lucide-react';
+import { Terminal, ArrowUp, FileDown, Mail, Search } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 import { MagneticButton } from './MagneticButton';
 import { cinematicSound } from '../../utils/cinematicSound';
@@ -9,9 +9,14 @@ import { cinematicSound } from '../../utils/cinematicSound';
 interface FloatingQuickDockProps {
   onOpenTerminal?: () => void;
   onOpenResume?: () => void;
+  onOpenPalette?: () => void;
 }
 
-export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerminal, onOpenResume }) => {
+export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({
+  onOpenTerminal,
+  onOpenResume,
+  onOpenPalette,
+}) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -35,18 +40,34 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerm
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 30, scale: 0.9 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 z-40 flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[#151518]/90 backdrop-blur-xl border border-[#27272A] shadow-[0_10px_30px_rgba(0,0,0,0.85)]"
+          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 z-40 flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[#0A0A0A]/90 backdrop-blur-xl border border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.85)]"
         >
+          {/* Quick Command Palette Trigger */}
+          {onOpenPalette && (
+            <MagneticButton strength={0.25}>
+              <button
+                type="button"
+                onClick={onOpenPalette}
+                onMouseEnter={() => cinematicSound.playMechanicalClick()}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#161616] hover:bg-white text-xs font-mono text-zinc-200 hover:text-black transition-all border border-white/15 cursor-pointer"
+                title="Command Palette (Ctrl+K)"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline text-[11px]">⌘K</span>
+              </button>
+            </MagneticButton>
+          )}
+
           {/* Quick Resume Link */}
           <MagneticButton strength={0.25}>
             <button
               type="button"
               onClick={onOpenResume}
               onMouseEnter={() => cinematicSound.playMechanicalClick()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#202025] hover:bg-[#282830] text-xs font-mono text-[#D7E2EA] hover:text-amber-400 transition-all border border-[#33333C] hover:border-amber-500/50 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#161616] hover:bg-white text-xs font-mono text-zinc-200 hover:text-black transition-all border border-white/15 cursor-pointer"
               title="View & Download Resume"
             >
-              <FileDown className="w-3.5 h-3.5 text-amber-400" />
+              <FileDown className="w-3.5 h-3.5" />
               <span className="hidden sm:inline text-[11px]">RESUME</span>
             </button>
           </MagneticButton>
@@ -58,7 +79,7 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerm
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => cinematicSound.playMechanicalClick()}
-              className="p-2 block rounded-full bg-[#202025] hover:bg-[#282830] text-[#8B949E] hover:text-[#0A66C2] transition-colors border border-[#33333C]"
+              className="p-2 block rounded-full bg-[#161616] hover:bg-white text-zinc-300 hover:text-black transition-colors border border-white/15"
               title="LinkedIn Profile"
             >
               <LinkedinIcon className="w-3.5 h-3.5" />
@@ -70,7 +91,7 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerm
             <a
               href={`mailto:${PORTFOLIO_DATA.identity.email}`}
               onMouseEnter={() => cinematicSound.playMechanicalClick()}
-              className="p-2 block rounded-full bg-[#202025] hover:bg-[#282830] text-[#8B949E] hover:text-amber-400 transition-colors border border-[#33333C]"
+              className="p-2 block rounded-full bg-[#161616] hover:bg-white text-zinc-300 hover:text-black transition-colors border border-white/15"
               title={`Email: ${PORTFOLIO_DATA.identity.email}`}
             >
               <Mail className="w-3.5 h-3.5" />
@@ -87,7 +108,7 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerm
                   onOpenTerminal();
                 }}
                 onMouseEnter={() => cinematicSound.playMechanicalClick()}
-                className="p-2 block rounded-full bg-[#202025] hover:bg-[#282830] text-[#8B949E] hover:text-amber-400 transition-colors border border-[#33333C]"
+                className="p-2 block rounded-full bg-[#161616] hover:bg-white text-zinc-300 hover:text-black transition-colors border border-white/15"
                 title="Open CLI Terminal"
               >
                 <Terminal className="w-3.5 h-3.5" />
@@ -101,7 +122,7 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerm
               type="button"
               onClick={scrollToTop}
               onMouseEnter={() => cinematicSound.playMechanicalClick()}
-              className="p-2 block rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black hover:opacity-90 transition-opacity shadow-sm"
+              className="p-2 block rounded-full bg-white text-black hover:bg-zinc-200 transition-colors shadow-sm"
               title="Scroll to Top"
             >
               <ArrowUp className="w-3.5 h-3.5" />

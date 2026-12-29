@@ -1,80 +1,103 @@
 import React from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { FadeIn } from '../common/FadeIn';
-import { SpotlightCard } from '../common/SpotlightCard';
-import { Award, CheckCircle2, Languages, Sparkles, ExternalLink, ShieldCheck } from 'lucide-react';
+import { SectionThreadDivider } from '../common/ThreadSpine';
+import { Award, CheckCircle2, Languages, Sparkles, ExternalLink, Trophy } from 'lucide-react';
 import { cinematicSound } from '../../utils/cinematicSound';
 
 export const Certifications: React.FC = () => {
-  const certifications = PORTFOLIO_DATA.certifications;
+  const allItems = PORTFOLIO_DATA.certifications;
   const { languages, strengths } = PORTFOLIO_DATA.profileDetails;
+
+  const awards = allItems.filter((c) => c.title.toLowerCase().includes('prize'));
+  const certifications = allItems.filter((c) => !c.title.toLowerCase().includes('prize'));
 
   return (
     <section
       id="certifications"
-      className="section-visibility-auto relative bg-transparent text-[#D7E2EA] py-16 sm:py-24 px-5 sm:px-8 md:px-10 border-t border-[#1C1C1F]"
+      className="section-visibility-auto relative bg-[#FAFAFA] text-[#0A0A0A] pt-20 sm:pt-28 pb-24 px-5 sm:px-8 md:px-10 border-b border-black/10"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-8 sm:mb-10">
-          <FadeIn delay={0.1}>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#14161C] border border-amber-500/30 text-[11px] font-telemetry uppercase tracking-widest text-amber-400 mb-3 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Verified Qualifications &amp; Credentials</span>
-            </div>
-          </FadeIn>
+        {/* Page 06 Thread Divider */}
+        <SectionThreadDivider pageNumber="06" label="CREDENTIALS & WINS" variant="light" />
 
+        {/* Section Header */}
+        <div className="mb-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <FadeIn delay={0.2}>
-              <h2 className="font-kanit font-black uppercase tracking-tight leading-none text-4xl sm:text-5xl md:text-6xl text-white select-none">
-                CERTIFICATIONS
+            <FadeIn delay={0.1}>
+              <h2 className="font-kanit font-black uppercase tracking-tight leading-none text-4xl sm:text-5xl md:text-6xl text-black select-none">
+                AWARDS &amp; CERTIFICATIONS
               </h2>
             </FadeIn>
 
-            <FadeIn delay={0.3}>
-              <p className="text-xs sm:text-sm text-[#8B949E] max-w-2xl font-normal">
-                Validated industry programs across software engineering, business acumen, and technical competencies.
+            <FadeIn delay={0.2}>
+              <p className="text-xs sm:text-sm text-zinc-600 max-w-2xl font-normal">
+                Competition wins, verified internships, and technical credentials across software engineering and AI/ML.
               </p>
             </FadeIn>
           </div>
         </div>
 
-        {/* Certificate Cards Grid */}
+        {/* Awards & Hackathon Wins Spotlight */}
+        {awards.length > 0 && (
+          <div className="mb-10">
+            <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+              <Trophy className="w-3.5 h-3.5 text-black" />
+              <span>COMPETITION AWARDS</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {awards.map((award, idx) => (
+                <FadeIn key={idx} delay={0.06 * idx} className="h-full">
+                  <div
+                    onMouseEnter={() => cinematicSound.playMechanicalClick()}
+                    className="h-full p-6 rounded-3xl bg-black text-white border border-black shadow-lg flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-3">
+                        <span className="font-bold text-white">WIN // {String(idx + 1).padStart(2, '0')}</span>
+                        <Trophy className="w-4 h-4 text-white" />
+                      </div>
+                      <h3 className="font-kanit font-bold text-lg text-white mb-2">
+                        {award.title}
+                      </h3>
+                      <p className="text-xs font-mono text-zinc-400">
+                        {award.issuer}
+                      </p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {certifications.map((cert, idx) => (
-            <FadeIn
-              key={idx}
-              delay={0.08 * idx}
-              className="h-full"
-            >
-              <SpotlightCard
-                spotlightColor="rgba(245, 158, 11, 0.12)"
-                spotlightBorderColor="rgba(245, 158, 11, 0.45)"
-                spotlightRadius={380}
+            <FadeIn key={idx} delay={0.06 * idx} className="h-full">
+              <div
                 onMouseEnter={() => cinematicSound.playMechanicalClick()}
-                className="h-full p-6 rounded-3xl bg-[#0E1015]/95 border border-[#27272A] transition-all duration-300 shadow-xl flex flex-col justify-between group relative"
+                className="h-full p-6 rounded-3xl bg-white border border-black/10 hover:border-black transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] flex flex-col justify-between group"
               >
-                {/* Viewfinder Reticle Corners */}
-                <div className="hud-corner-tl opacity-30 group-hover:opacity-100 transition-opacity" />
-                <div className="hud-corner-tr opacity-30 group-hover:opacity-100 transition-opacity" />
-
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-[#8B949E] mb-3">
-                    <span className="text-amber-400 font-bold font-telemetry">CERT // 0{idx + 1}</span>
-                    <Award className="w-4 h-4 text-[#8B949E] group-hover:text-amber-400 transition-colors" />
+                  <div className="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                    <span className="text-black font-bold font-telemetry">
+                      CERT // {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <Award className="w-4 h-4 text-zinc-400 group-hover:text-black transition-colors" />
                   </div>
 
-                  <h3 className="font-kanit font-bold text-lg text-white group-hover:text-[#FB923C] transition-colors mb-2">
+                  <h3 className="font-kanit font-bold text-lg text-black mb-2">
                     {cert.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm font-medium text-[#8B949E] font-mono">
+                  <p className="text-xs sm:text-sm font-medium text-zinc-600 font-mono">
                     Issuer: {cert.issuer}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#222] flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-emerald-400 flex items-center gap-1">
+                <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-black flex items-center gap-1 font-semibold">
                     <CheckCircle2 className="w-3 h-3" />
                     VERIFIED RECORD
                   </span>
@@ -83,54 +106,42 @@ export const Certifications: React.FC = () => {
                       href={cert.verificationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#FB923C] hover:underline flex items-center gap-1"
+                      className="text-black hover:underline flex items-center gap-1"
                     >
                       <span>Verify</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
-                    <span className="text-[#646973]">CREDENTIAL ARCHIVED</span>
+                    <span className="text-zinc-400">ARCHIVED</span>
                   )}
                 </div>
-              </SpotlightCard>
+              </div>
             </FadeIn>
           ))}
         </div>
 
-        {/* Minimal Profile Details Section: Languages & Strengths */}
-        <FadeIn delay={0.2} className="pt-10 border-t border-[#1C1C1F]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Languages */}
-            <SpotlightCard
-              spotlightColor="rgba(245, 158, 11, 0.08)"
-              spotlightBorderColor="rgba(245, 158, 11, 0.4)"
-              spotlightRadius={450}
-              className="p-6 sm:p-8 rounded-3xl bg-[#141416] border border-[#27272A]"
-            >
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#FB923C] mb-4">
+        {/* Languages & Strengths */}
+        <FadeIn delay={0.15} className="pt-10 border-t border-black/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-black/10">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black font-bold mb-4">
                 <Languages className="w-4 h-4" />
-                <span>Languages</span>
+                <span>Spoken Languages</span>
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {languages.map((lang, lIdx) => (
                   <span
                     key={lIdx}
-                    className="px-4 py-2 rounded-xl bg-[#1C1C20] border border-[#2D2D35] text-xs font-mono font-medium text-white shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-zinc-100 border border-black/10 text-xs font-mono font-medium text-black"
                   >
                     {lang}
                   </span>
                 ))}
               </div>
-            </SpotlightCard>
+            </div>
 
-            {/* Strengths */}
-            <SpotlightCard
-              spotlightColor="rgba(245, 158, 11, 0.08)"
-              spotlightBorderColor="rgba(245, 158, 11, 0.4)"
-              spotlightRadius={450}
-              className="p-6 sm:p-8 rounded-3xl bg-[#141416] border border-[#27272A]"
-            >
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#FB923C] mb-4">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-black/10">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black font-bold mb-4">
                 <Sparkles className="w-4 h-4" />
                 <span>Core Strengths</span>
               </div>
@@ -138,13 +149,13 @@ export const Certifications: React.FC = () => {
                 {strengths.map((str, sIdx) => (
                   <span
                     key={sIdx}
-                    className="px-4 py-2 rounded-xl bg-[#1C1C20] border border-[#2D2D35] text-xs font-mono font-medium text-[#D7E2EA] shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-zinc-100 border border-black/10 text-xs font-mono font-medium text-black"
                   >
                     {str}
                   </span>
                 ))}
               </div>
-            </SpotlightCard>
+            </div>
           </div>
         </FadeIn>
       </div>

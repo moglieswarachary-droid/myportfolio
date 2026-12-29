@@ -98,8 +98,8 @@ export const HolographicPortrait: React.FC<HolographicPortraitProps> = ({
       className={`relative select-none flex items-center justify-center [perspective:1000px] ${className}`}
       title={alt}
     >
-      {/* Ambient Warm Amber Halo (Behind) */}
-      <div className="absolute w-[340px] sm:w-[460px] aspect-square rounded-full bg-gradient-to-tr from-amber-500/[0.18] via-amber-600/[0.08] to-cyan-500/[0.08] blur-3xl pointer-events-none -z-10" />
+      {/* Ambient Monochrome Halo (Behind) */}
+      <div className="absolute w-[340px] sm:w-[460px] aspect-square rounded-full bg-gradient-to-tr from-white/[0.12] via-zinc-400/[0.06] to-transparent blur-3xl pointer-events-none -z-10" />
 
       {/* 3D Tilted Card Container */}
       <motion.div
@@ -117,7 +117,7 @@ export const HolographicPortrait: React.FC<HolographicPortraitProps> = ({
           style={{
             transform: 'translateZ(10px)',
           }}
-          className="relative overflow-hidden rounded-[32px] border border-amber-500/30 group-hover:border-amber-400/60 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.2)] bg-gradient-to-b from-[#16181D] to-[#0D0E11] transition-all duration-300"
+          className="relative overflow-hidden rounded-[32px] border border-white/25 group-hover:border-white/60 shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(255,255,255,0.12)] bg-gradient-to-b from-[#141414] to-[#050505] transition-all duration-300"
         >
           {/* Portrait Image (LCP Candidate) */}
           <img
@@ -128,36 +128,36 @@ export const HolographicPortrait: React.FC<HolographicPortraitProps> = ({
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="w-[280px] sm:w-[350px] md:w-[380px] lg:w-[410px] h-auto object-cover block select-none pointer-events-none"
+            className="w-[280px] sm:w-[350px] md:w-[380px] lg:w-[410px] h-auto object-cover block select-none pointer-events-none grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500"
             style={{
               maskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
               WebkitMaskImage: 'linear-gradient(to bottom, black 86%, transparent 100%)',
             }}
           />
 
-          {/* Anamorphic Horizontal Flare Sweep across Lens */}
+          {/* Monochrome Horizontal Flare Sweep across Lens */}
           <motion.div
             style={{
               top: `${glarePos.y}%`,
               opacity: smoothGlare,
             }}
-            className="pointer-events-none absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-400/80 to-transparent shadow-[0_0_15px_#F59E0B,0_0_30px_#06B6D4] -translate-y-1/2 mix-blend-screen"
+            className="pointer-events-none absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent shadow-[0_0_15px_#FFFFFF] -translate-y-1/2 mix-blend-screen"
             aria-hidden="true"
           />
 
-          {/* Dynamic Specular Holographic Glare Sweep */}
+          {/* Dynamic Specular Monochrome Glare Sweep */}
           <motion.div
             style={{
               opacity: smoothGlare,
-              background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(245, 158, 11, 0.38) 0%, rgba(6, 182, 212, 0.2) 35%, transparent 75%)`,
+              background: `radial-gradient(circle 380px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.28) 0%, rgba(212, 212, 216, 0.12) 35%, transparent 75%)`,
             }}
             className="pointer-events-none absolute inset-0 mix-blend-screen transition-opacity duration-200"
             aria-hidden="true"
           />
 
-          {/* Holographic Iridescent Edge Shimmer */}
+          {/* Crisp Monochrome Edge Shimmer */}
           <div
-            className="pointer-events-none absolute inset-0 rounded-[32px] border border-amber-400/30 opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 rounded-[32px] border border-white/25 opacity-60 group-hover:opacity-100 transition-opacity duration-300"
             aria-hidden="true"
           />
         </div>

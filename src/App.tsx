@@ -10,6 +10,8 @@ import { FloatingQuickDock } from './components/common/FloatingQuickDock';
 import { AmberNeuralGrid } from './components/common/AmberNeuralGrid';
 import { ScrollProgressBar } from './components/common/ScrollProgressBar';
 import { TechCursor } from './components/common/TechCursor';
+import { ThreadSpine } from './components/common/ThreadSpine';
+import { CommandPalette } from './components/common/CommandPalette';
 
 // Lazy-loaded on demand to ensure instant initial viewport rendering across all devices
 const Terminal = lazy(() =>
@@ -22,44 +24,61 @@ const ResumeModal = lazy(() =>
 export const App: React.FC = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     document.title = 'M. MOGLIESWAR ACHARI | Software Developer | AI/ML & Full-Stack';
   }, []);
 
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#07080B] text-[#D7E2EA] font-kanit selection:bg-amber-400 selection:text-black overflow-x-clip relative">
-      {/* Precision Glowing Scroll Progress Bar */}
+    <div className="min-h-screen bg-[#050505] text-white font-kanit selection:bg-white selection:text-black overflow-x-clip relative">
+      {/* Precision Monochrome Scroll Progress Bar */}
       <ScrollProgressBar />
 
-      {/* Cybernetic Precision Tech Cursor (Desktop/Mouse Only) */}
+      {/* Continuous Vertical Architectural Thread */}
+      <ThreadSpine />
+
+      {/* Monochrome Precision Tech Cursor (Desktop/Mouse Only) */}
       <TechCursor />
 
-      {/* Premium Cinematic Amber Neural & Anamorphic Atmosphere */}
+      {/* Monochrome Architectural Grid Backdrop */}
       <AmberNeuralGrid grainLevel={1} />
 
-      {/* 1. Hero Section (Dominant Senior Software Engineer Architecture) */}
+      {/* PAGE 01: Hero Section (Deep Black) */}
       <Hero
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
+        onOpenPalette={() => setPaletteOpen(true)}
       />
 
-      {/* 2. Engineering Disciplines & Services */}
+      {/* PAGE 02: Engineering Disciplines & Services (Crisp White) */}
       <Services />
 
-      {/* 3. Featured Projects (Flagship Case Studies) */}
+      {/* PAGE 03: Featured Projects (Deep Black) */}
       <Projects />
 
-      {/* 4. Skills (Core Tech Matrix & Telemetry) */}
+      {/* PAGE 04: Technical Skills Matrix (Crisp White) */}
       <Skills />
 
-      {/* 5. Experience & Education Timeline */}
+      {/* PAGE 05: Experience & Education Thread (Deep Black) */}
       <Timeline />
 
-      {/* 6. Certifications & Profile Credentials */}
+      {/* PAGE 06: Awards & Certifications (Crisp White) */}
       <Certifications />
 
-      {/* 7. Footer with Connect CTA */}
+      {/* PAGE 07: Footer & Connect CTA (Deep Black) */}
       <Footer onOpenResume={() => setResumeOpen(true)} />
 
       {/* Interactive CLI Terminal Modal (Lazy loaded when opened) */}
@@ -83,10 +102,19 @@ export const App: React.FC = () => {
         </Suspense>
       )}
 
+      {/* Global Command Palette (Ctrl+K / Cmd+K) */}
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
+
       {/* Floating Quick Action Dock */}
       <FloatingQuickDock
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
+        onOpenPalette={() => setPaletteOpen(true)}
       />
     </div>
   );
