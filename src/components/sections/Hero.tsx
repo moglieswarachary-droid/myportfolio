@@ -9,9 +9,6 @@ import {
   FileDown,
   Terminal,
   Mail,
-  Command,
-  Check,
-  Copy,
 } from 'lucide-react';
 import { HolographicPortrait } from '../common/HolographicPortrait';
 import { MagneticButton } from '../common/MagneticButton';
@@ -20,24 +17,11 @@ import { cinematicSound } from '../../utils/cinematicSound';
 interface HeroProps {
   onOpenTerminal?: () => void;
   onOpenResume?: () => void;
-  onOpenCommandPalette?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({
-  onOpenTerminal,
-  onOpenResume,
-  onOpenCommandPalette,
-}) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [emailCopied, setEmailCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(PORTFOLIO_DATA.identity.email);
-    cinematicSound.playMechanicalClick();
-    setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 1800);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,18 +32,16 @@ export const Hero: React.FC<HeroProps> = ({
   }, []);
 
   const navLinks = [
-    { label: 'DISCIPLINES', href: '#services' },
+    { label: 'SERVICES', href: '#services' },
     { label: 'PROJECTS', href: '#projects' },
     { label: 'SKILLS', href: '#skills' },
     { label: 'EXPERIENCE', href: '#experience' },
-    { label: 'CREDENTIALS', href: '#certifications' },
+    { label: 'EDUCATION', href: '#education' },
+    { label: 'CERTIFICATIONS', href: '#certifications' },
   ];
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-transparent text-[#D7E2EA] px-6 md:px-10 lg:px-16 pt-5 md:pt-7 pb-8"
-    >
+    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-transparent text-[#D7E2EA] px-6 md:px-10 lg:px-16 pt-5 md:pt-7 pb-8">
       {/* Sticky Header / Navigation */}
       <motion.header
         initial={{ opacity: 0, y: -16 }}
@@ -67,11 +49,11 @@ export const Hero: React.FC<HeroProps> = ({
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`w-full transition-all duration-300 z-50 ${
           isScrolled
-            ? 'fixed top-4 left-0 right-0 max-w-6xl mx-auto px-6 py-2.5 rounded-full bg-[#101114]/90 backdrop-blur-xl border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.75)]'
+            ? 'fixed top-4 left-0 right-0 max-w-5xl mx-auto px-5 py-2.5 rounded-full bg-[#101114]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.7)]'
             : 'relative'
         }`}
       >
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center justify-between">
           {/* Brand Identity */}
           <a
             href="#"
@@ -105,20 +87,6 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Quick Header Actions */}
           <div className="hidden md:flex items-center gap-2.5">
-            {onOpenCommandPalette && (
-              <MagneticButton strength={0.25}>
-                <button
-                  type="button"
-                  onClick={onOpenCommandPalette}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141519] border border-white/[0.08] text-xs font-mono text-[#9CA3AF] hover:text-amber-400 hover:border-amber-500/40 transition-all"
-                  title="Open Quick Command Palette (Ctrl/Cmd + K)"
-                >
-                  <Command className="w-3.5 h-3.5 text-amber-500" />
-                  <span>K</span>
-                </button>
-              </MagneticButton>
-            )}
-
             {onOpenTerminal && (
               <MagneticButton strength={0.25}>
                 <button
@@ -269,29 +237,18 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131418] border border-white/[0.08] shadow-sm text-xs font-mono text-[#D1D5DB]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
               <span className="text-emerald-400 font-medium">Available for Developer Roles</span>
-              <span className="text-[#646973] hidden sm:inline">&bull; 2027 Grad</span>
+              <span className="text-[#646973] hidden sm:inline">&bull; 2026</span>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyEmail}
+            <a
+              href={`mailto:${PORTFOLIO_DATA.identity.email}`}
               onMouseEnter={() => cinematicSound.playMechanicalClick()}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-300 hover:bg-amber-500/20 hover:border-amber-400 hover:text-white transition-all shadow-sm group cursor-pointer"
-              title="Click to copy email address"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-300 hover:bg-amber-500/20 hover:border-amber-400 hover:text-white transition-all shadow-sm group"
+              title={`Direct Email: ${PORTFOLIO_DATA.identity.email}`}
             >
-              {emailCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-300">Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Mail className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
-                  <span>{PORTFOLIO_DATA.identity.email}</span>
-                  <Copy className="w-3 h-3 opacity-60 group-hover:opacity-100" />
-                </>
-              )}
-            </button>
+              <Mail className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
+              <span>{PORTFOLIO_DATA.identity.email}</span>
+            </a>
           </div>
 
           {/* Dominant Headline */}

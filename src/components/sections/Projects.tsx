@@ -18,7 +18,6 @@ import { cinematicSound } from '../../utils/cinematicSound';
 
 export const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [activeFilter, setActiveFilter] = useState<'ALL' | 'AI / ML' | 'FULL-STACK' | 'MOBILE'>('ALL');
   const [projectModes, setProjectModes] = useState<Record<string, 'arch' | 'device'>>({
     campusnet: 'arch',
     ridetotrack: 'device',
@@ -26,31 +25,15 @@ export const Projects: React.FC = () => {
     civicone: 'arch',
     mediguru: 'arch',
     aicareerhub: 'device',
-    'spam-email-detection': 'arch',
   });
 
   const projects = PORTFOLIO_DATA.projects;
-
-  const filteredProjects = projects.filter((project) => {
-    if (activeFilter === 'ALL') return true;
-    const cat = project.category.toUpperCase();
-    const stackStr = project.stack.join(' ').toUpperCase();
-    if (activeFilter === 'AI / ML') {
-      return cat.includes('AI') || cat.includes('ML') || cat.includes('NLP') || stackStr.includes('SCIKIT-LEARN');
-    }
-    if (activeFilter === 'FULL-STACK') {
-      return cat.includes('FULL-STACK') || cat.includes('WEB') || cat.includes('PLATFORM') || stackStr.includes('REACT');
-    }
-    if (activeFilter === 'MOBILE') {
-      return cat.includes('MOBILE') || stackStr.includes('FLUTTER') || stackStr.includes('DART');
-    }
-    return true;
-  });
+  const totalCards = projects.length;
 
   return (
     <section
       id="projects"
-      className="relative bg-[#0B0D13]/90 text-[#D7E2EA] pt-20 sm:pt-28 pb-24 px-4 sm:px-6 md:px-10"
+      className="section-visibility-auto relative bg-transparent text-[#D7E2EA] pt-20 sm:pt-28 pb-24 px-4 sm:px-6 md:px-10 border-t border-[#1C1C1F]"
     >
       {/* Background glow */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#F59E0B]/5 rounded-full blur-[160px] pointer-events-none -z-10" />
@@ -77,60 +60,28 @@ export const Projects: React.FC = () => {
             </p>
           </FadeIn>
         </div>
-
-        {/* Category Filter Tabs */}
-        <FadeIn delay={0.35} className="mt-7">
-          <div className="flex flex-wrap items-center gap-2">
-            {(['ALL', 'AI / ML', 'FULL-STACK', 'MOBILE'] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => {
-                  cinematicSound.playMechanicalClick();
-                  setActiveFilter(tab);
-                }}
-                className={`px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-wider transition-all ${
-                  activeFilter === tab
-                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_16px_rgba(245,158,11,0.35)]'
-                    : 'bg-[#14161D] border border-white/[0.08] text-[#9CA3AF] hover:text-white hover:border-amber-500/40'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-        </FadeIn>
       </div>
 
-      {/* Thread-Connected Projects Timeline */}
-      <div className="max-w-7xl mx-auto relative md:pl-10 space-y-10 pb-6">
-        {/* Vertical Project Thread Line */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block absolute left-3 top-6 bottom-6 w-[2px] bg-gradient-to-b from-amber-400/70 via-amber-500/30 to-cyan-400/50 rounded-full"
-        />
+      {/* Sticky Stacking Projects Container */}
+      <div className="max-w-7xl mx-auto relative space-y-8 sm:space-y-10 pb-8">
+        {projects.map((project, index) => {
+          const targetScale = 1 - (totalCards - 1 - index) * 0.02;
+          const topOffset = 80 + index * 20;
 
-        {filteredProjects.map((project) => {
           return (
-            <div key={project.id} id={`project-${project.id}`} className="relative">
-              {/* Thread Node & Horizontal Branch */}
-              <div
-                aria-hidden="true"
-                className="hidden md:flex items-center absolute -left-10 top-9"
-              >
-                <span className="w-6 h-6 rounded-full bg-[#0B0D13] border-2 border-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.6)] flex items-center justify-center">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                </span>
-                <span className="w-4 h-[2px] bg-amber-500/45" />
-              </div>
-
-              <SpotlightCard
-                spotlightColor="rgba(245, 158, 11, 0.12)"
-                spotlightBorderColor="rgba(245, 158, 11, 0.55)"
-                spotlightRadius={620}
-                onMouseEnter={() => cinematicSound.playMechanicalClick()}
-                className="h-auto rounded-3xl border border-[#27272A] bg-[#0E1015]/95 p-5 sm:p-7 md:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between transition-all duration-300 relative group/card"
-              >
+            <SpotlightCard
+              key={project.id}
+              style={{
+                top: `${topOffset}px`,
+                transform: `scale(${targetScale})`,
+                transformOrigin: 'top center',
+              }}
+              spotlightColor="rgba(245, 158, 11, 0.12)"
+              spotlightBorderColor="rgba(245, 158, 11, 0.55)"
+              spotlightRadius={620}
+              onMouseEnter={() => cinematicSound.playMechanicalClick()}
+              className="static sm:sticky h-auto rounded-3xl border border-[#27272A] bg-[#0E1015]/95 p-5 sm:p-7 md:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.9)] flex flex-col justify-between transition-all duration-300 relative group/card"
+            >
               {/* Viewfinder Reticle Corners */}
               <div className="hud-corner-tl opacity-30 group-hover/card:opacity-90 transition-opacity" />
               <div className="hud-corner-tr opacity-30 group-hover/card:opacity-90 transition-opacity" />
@@ -329,7 +280,6 @@ export const Projects: React.FC = () => {
                 <span className="text-[#FB923C]">MOGLIESWAR PORTFOLIO</span>
               </div>
             </SpotlightCard>
-            </div>
           );
         })}
       </div>

@@ -10,9 +10,6 @@ import { FloatingQuickDock } from './components/common/FloatingQuickDock';
 import { AmberNeuralGrid } from './components/common/AmberNeuralGrid';
 import { ScrollProgressBar } from './components/common/ScrollProgressBar';
 import { TechCursor } from './components/common/TechCursor';
-import { ThreadRail } from './components/common/ThreadRail';
-import { SectionDivider } from './components/common/SectionDivider';
-import { CommandPalette } from './components/common/CommandPalette';
 
 // Lazy-loaded on demand to ensure instant initial viewport rendering across all devices
 const Terminal = lazy(() =>
@@ -25,30 +22,15 @@ const ResumeModal = lazy(() =>
 export const App: React.FC = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     document.title = 'M. MOGLIESWAR ACHARI | Software Developer | AI/ML & Full-Stack';
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
     <div className="min-h-screen bg-[#07080B] text-[#D7E2EA] font-kanit selection:bg-amber-400 selection:text-black overflow-x-clip relative">
       {/* Precision Glowing Scroll Progress Bar */}
       <ScrollProgressBar />
-
-      {/* Continuous Vertical Engineering Thread Rail */}
-      <ThreadRail />
 
       {/* Cybernetic Precision Tech Cursor (Desktop/Mouse Only) */}
       <TechCursor />
@@ -60,46 +42,25 @@ export const App: React.FC = () => {
       <Hero
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
-        onOpenCommandPalette={() => setPaletteOpen(true)}
       />
-
-      <SectionDivider partNumber="02" label="ENGINEERING DISCIPLINES" accent="amber" />
 
       {/* 2. Engineering Disciplines & Services */}
       <Services />
 
-      <SectionDivider partNumber="03" label="FEATURED CASE STUDIES" accent="cyan" />
-
-      {/* 3. Featured Projects (Thread-Connected Case Studies) */}
+      {/* 3. Featured Projects (Flagship Case Studies) */}
       <Projects />
-
-      <SectionDivider partNumber="04" label="TECHNICAL MATRIX" accent="amber" />
 
       {/* 4. Skills (Core Tech Matrix & Telemetry) */}
       <Skills />
 
-      <SectionDivider partNumber="05" label="CAREER & EDUCATION" accent="emerald" />
-
       {/* 5. Experience & Education Timeline */}
       <Timeline />
-
-      <SectionDivider partNumber="06" label="AWARDS & CREDENTIALS" accent="amber" />
 
       {/* 6. Certifications & Profile Credentials */}
       <Certifications />
 
-      <SectionDivider partNumber="07" label="CONNECT & COLLABORATE" accent="cyan" />
-
       {/* 7. Footer with Connect CTA */}
       <Footer onOpenResume={() => setResumeOpen(true)} />
-
-      {/* Command Palette (Ctrl/Cmd + K) */}
-      <CommandPalette
-        isOpen={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
 
       {/* Interactive CLI Terminal Modal (Lazy loaded when opened) */}
       {terminalOpen && (
@@ -126,7 +87,6 @@ export const App: React.FC = () => {
       <FloatingQuickDock
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
-        onOpenCommandPalette={() => setPaletteOpen(true)}
       />
     </div>
   );

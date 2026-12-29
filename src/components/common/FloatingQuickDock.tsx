@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
-import { Terminal, ArrowUp, FileDown, Mail, Command, Volume2, VolumeX } from 'lucide-react';
+import { Terminal, ArrowUp, FileDown, Mail } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 import { MagneticButton } from './MagneticButton';
 import { cinematicSound } from '../../utils/cinematicSound';
@@ -9,23 +9,10 @@ import { cinematicSound } from '../../utils/cinematicSound';
 interface FloatingQuickDockProps {
   onOpenTerminal?: () => void;
   onOpenResume?: () => void;
-  onOpenCommandPalette?: () => void;
 }
 
-export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({
-  onOpenTerminal,
-  onOpenResume,
-  onOpenCommandPalette,
-}) => {
+export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({ onOpenTerminal, onOpenResume }) => {
   const [visible, setVisible] = useState(false);
-  const [isMuted, setIsMuted] = useState(cinematicSound.getIsMuted());
-
-  useEffect(() => {
-    const unsub = cinematicSound.subscribe((_playing, muted) => setIsMuted(muted));
-    return () => {
-      unsub();
-    };
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -88,39 +75,6 @@ export const FloatingQuickDock: React.FC<FloatingQuickDockProps> = ({
             >
               <Mail className="w-3.5 h-3.5" />
             </a>
-          </MagneticButton>
-
-          {/* Quick Command Palette Trigger */}
-          {onOpenCommandPalette && (
-            <MagneticButton strength={0.3}>
-              <button
-                type="button"
-                onClick={() => {
-                  cinematicSound.playMechanicalClick();
-                  onOpenCommandPalette();
-                }}
-                className="p-2 block rounded-full bg-[#202025] hover:bg-[#282830] text-[#8B949E] hover:text-amber-400 transition-colors border border-[#33333C]"
-                title="Command Palette (Ctrl/Cmd + K)"
-              >
-                <Command className="w-3.5 h-3.5" />
-              </button>
-            </MagneticButton>
-          )}
-
-          {/* Ambient Audio Toggle */}
-          <MagneticButton strength={0.3}>
-            <button
-              type="button"
-              onClick={() => cinematicSound.toggleMute()}
-              className="p-2 block rounded-full bg-[#202025] hover:bg-[#282830] text-[#8B949E] hover:text-amber-400 transition-colors border border-[#33333C]"
-              title={isMuted ? 'Enable Ambient Sound' : 'Mute Ambient Sound'}
-            >
-              {isMuted ? (
-                <VolumeX className="w-3.5 h-3.5" />
-              ) : (
-                <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-              )}
-            </button>
           </MagneticButton>
 
           {/* Quick Terminal Trigger */}
